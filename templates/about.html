@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Crop Recommendation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-logo">🌿</span>
+    <div>
+      <div class="nav-title">Crop Recommendation System</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/">🏠 Home</a></li>
+    <li><a href="/analytics">📊 Analytics</a></li>
+    <li><a href="/about" class="active">ℹ️ About</a></li>
+  </ul>
+</nav>
+
+<section class="hero hero-sm">
+  <div class="hero-content">
+    <h1>ℹ️ About This Project</h1>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="about-grid">
+
+    <div class="card">
+      <h2>🏫 Project Details</h2>
+      <div class="info-list">
+        <div class="info-row"><span>University</span><strong>Premier University</strong></div>
+        <div class="info-row"><span>Department</span><strong>Computer Science &amp; Engineering</strong></div>
+        <div class="info-row"><span>Course</span><strong>Machine Learning Laboratory</strong></div>
+        <div class="info-row"><span>Course Code</span><strong>CSE 4312</strong></div>
+        <div class="info-row"><span>Submitted To</span><strong>Ms. Tanni Dhoom</strong></div>
+        <div class="info-row"><span>Designation</span><strong>Assistant Professor, Dept. of CSE</strong></div>
+        <div class="info-row"><span>Section</span><strong>C</strong></div>
+        <div class="info-row"><span>Semester</span><strong>7th — Fall 2025</strong></div>
+        <div class="info-row"><span>Date of Submission</span><strong>06/04/2026</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👥 Team Members</h2>
+      <div class="team-cards">
+        <div class="team-member">
+          <div class="member-avatar">NH</div>
+          <div class="member-info">
+            <div class="member-name">Nokibul Hasan</div>
+            <div class="member-id">ID: 0222220005101141</div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">TR</div>
+          <div class="member-info">
+            <div class="member-name">Towfiqur Rahman Tusher</div>
+            <div class="member-id">ID: 0222220005101146</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Project Objectives</h2>
+      <ul class="objective-list">
+        <li>✅ Collect and preprocess Bangladesh agricultural datasets</li>
+        <li>✅ Analyze impact of soil nutrients and weather on crop selection</li>
+        <li>✅ Implement Decision Tree, Random Forest, and KNN algorithms</li>
+        <li>✅ Evaluate and compare model performance metrics</li>
+        <li>✅ Develop a user-friendly web-based interface using Flask</li>
+        <li>✅ Provide real-time crop recommendations with confidence scores</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Tools &amp; Technologies</h2>
+      <div class="tech-grid">
+        <div class="tech-chip">🐍 Python 3</div>
+        <div class="tech-chip">🧠 Scikit-learn</div>
+        <div class="tech-chip">🌶️ Flask</div>
+        <div class="tech-chip">🐼 Pandas</div>
+        <div class="tech-chip">🔢 NumPy</div>
+        <div class="tech-chip">📊 Matplotlib</div>
+        <div class="tech-chip">🎨 Seaborn</div>
+        <div class="tech-chip">💾 Joblib</div>
+        <div class="tech-chip">🌐 HTML &amp; CSS</div>
+        <div class="tech-chip">📒 Jupyter Notebook</div>
+      </div>
+    </div>
+
+    <div class="card full-card">
+      <h2>🏗️ System Architecture</h2>
+      <div class="arch-flow">
+        <div class="arch-step">
+          <div class="arch-icon">👩‍🌾</div>
+          <div class="arch-name">User Input Layer</div>
+          <div class="arch-desc">N, P, K, Temperature, Humidity, pH, Rainfall</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="arch-icon">⚙️</div>
+          <div class="arch-name">Processing Layer</div>
+          <div class="arch-desc">StandardScaler normalization + Feature engineering</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="arch-icon">🤖</div>
+          <div class="arch-name">ML Model Layer</div>
+          <div class="arch-desc">Random Forest Classifier (200 trees)</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="arch-icon">🌾</div>
+          <div class="arch-name">Output Layer</div>
+          <div class="arch-desc">Crop name + Confidence + Agri-tips</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🚀 Future Enhancements</h2>
+      <ul class="objective-list">
+        <li>🌦️ Integration with real-time Bangladesh weather APIs</li>
+        <li>📱 Mobile application for farmers (Bengali UI)</li>
+        <li>🧪 Fertilizer recommendation module</li>
+        <li>🌐 Multi-language support (Bangla)</li>
+        <li>🤖 AI-powered chatbot for farmer assistance</li>
+        <li>📡 IoT sensor integration for live soil data</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>📚 References</h2>
+      <ul class="ref-list">
+        <li>BRRI (Bangladesh Rice Research Institute) — Crop Data Guidelines</li>
+        <li>DAE (Department of Agricultural Extension) — Soil Nutrient Reports</li>
+        <li>Breiman, L. (2001). Random Forests. Machine Learning, 45(1), 5–32.</li>
+        <li>Scikit-learn documentation — sklearn.ensemble.RandomForestClassifier</li>
+        <li>Bangladesh Bureau of Statistics (BBS) — Agricultural Census 2019</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p><strong>Crop Recommendation System</strong> | Machine Learning Laboratory (CSE 4312)</p>
+    <p>Premier University, Department of Computer Science &amp; Engineering</p>
+    <p>Submitted to: Ms. Tanni Dhoom &nbsp;|&nbsp; Nokibul Hasan · Towfiqur Rahman Tusher &nbsp;|&nbsp; Section C, Semester 7, Fall 2025</p>
+  </div>
+</footer>
+
+</body>
+</html>

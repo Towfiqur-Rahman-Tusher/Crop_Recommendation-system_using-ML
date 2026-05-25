@@ -1,0 +1,23 @@
+{
+  "best_model": "Random Forest",
+  "results": {
+    "Decision Tree": {
+      "accuracy": 0.5977,
+      "precision": 0.6116,
+      "recall": 0.5977,
+      "cv_score": 0.6449
+    },
+    "Random Forest": {
+      "accuracy": 0.7568,
+      "precision": 0.7611,
+      "recall": 0.7568,
+      "cv_score": 0.758
+    },
+    "KNN": {
+      "accuracy": 0.7136,
+      "precision": 0.7309,
+      "recall": 0.7136,
+      "cv_score": 0.6938
+    }
+  }
+}

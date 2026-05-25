@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics | Crop Recommendation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-logo">🌿</span>
+    <div>
+      <div class="nav-title">Crop Recommendation System</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/">🏠 Home</a></li>
+    <li><a href="/analytics" class="active">📊 Analytics</a></li>
+    <li><a href="/about">ℹ️ About</a></li>
+  </ul>
+</nav>
+
+<section class="hero hero-sm">
+  <div class="hero-content">
+    <h1>📊 Model Analytics</h1>
+    <p>Exploratory Data Analysis and Model Performance Evaluation</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- Model Performance Cards -->
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-icon">🌲</div>
+      <div class="metric-name">Random Forest</div>
+      <div class="metric-val">75.7%</div>
+      <div class="metric-label">Accuracy (Best Model)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🌳</div>
+      <div class="metric-name">Decision Tree</div>
+      <div class="metric-val">59.8%</div>
+      <div class="metric-label">Accuracy</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🔵</div>
+      <div class="metric-name">KNN (k=7)</div>
+      <div class="metric-val">71.4%</div>
+      <div class="metric-label">Accuracy</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📦</div>
+      <div class="metric-name">Dataset Size</div>
+      <div class="metric-val">2,200</div>
+      <div class="metric-label">Total Samples</div>
+    </div>
+  </div>
+
+  <!-- Charts grid -->
+  <div class="charts-grid">
+    <div class="card chart-card">
+      <h2>📈 Model Performance Comparison</h2>
+      <p class="card-sub">Accuracy, Precision, Recall, and Cross-Validation scores across all three models</p>
+      <img src="{{ url_for('static', filename='images/model_comparison.png') }}" alt="Model Comparison" class="chart-img" />
+    </div>
+
+    <div class="card chart-card">
+      <h2>🔥 Feature Importance (Random Forest)</h2>
+      <p class="card-sub">Relative importance of each input parameter in crop prediction</p>
+      <img src="{{ url_for('static', filename='images/feature_importance.png') }}" alt="Feature Importance" class="chart-img" />
+    </div>
+
+    <div class="card chart-card full-chart">
+      <h2>🎯 Confusion Matrix — Random Forest</h2>
+      <p class="card-sub">Prediction accuracy per crop class on the test set</p>
+      <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix" class="chart-img" />
+    </div>
+
+    <div class="card chart-card">
+      <h2>🌡️ Feature Distribution Boxplots</h2>
+      <p class="card-sub">Statistical distribution of all 7 input features across the dataset</p>
+      <img src="{{ url_for('static', filename='images/feature_boxplots.png') }}" alt="Feature Boxplots" class="chart-img" />
+    </div>
+
+    <div class="card chart-card">
+      <h2>🔗 Feature Correlation Heatmap</h2>
+      <p class="card-sub">Pearson correlation between all soil and environmental parameters</p>
+      <img src="{{ url_for('static', filename='images/correlation_heatmap.png') }}" alt="Correlation Heatmap" class="chart-img" />
+    </div>
+
+    <div class="card chart-card full-chart">
+      <h2>📊 Crop Sample Distribution</h2>
+      <p class="card-sub">Number of samples per crop in the Bangladesh agricultural dataset</p>
+      <img src="{{ url_for('static', filename='images/crop_distribution.png') }}" alt="Crop Distribution" class="chart-img" />
+    </div>
+  </div>
+
+  <!-- Methodology table -->
+  <div class="card full-card">
+    <h2>🔬 Methodology Summary</h2>
+    <p class="card-sub">Step-by-step pipeline followed as per the project proposal (CSE 4312)</p>
+    <table class="ref-table wide">
+      <thead><tr><th>Phase</th><th>Step</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Data Collection</td><td>2,200-sample Bangladesh-specific dataset with 22 crops and 7 features generated from BRRI/DAE parameters</td></tr>
+        <tr><td>2</td><td>Preprocessing</td><td>StandardScaler normalization · Label encoding · 80/20 train-test split with stratification</td></tr>
+        <tr><td>3</td><td>EDA</td><td>Correlation heatmap · Feature boxplots · Crop distribution analysis</td></tr>
+        <tr><td>4</td><td>Model Training</td><td>Decision Tree (max_depth=15) · Random Forest (200 estimators) · KNN (k=7)</td></tr>
+        <tr><td>5</td><td>Evaluation</td><td>Accuracy · Precision · Recall · Confusion Matrix · 5-Fold Cross Validation</td></tr>
+        <tr><td>6</td><td>Deployment</td><td>Flask web application with HTML/CSS frontend · Joblib model persistence</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p><strong>Crop Recommendation System</strong> | Machine Learning Laboratory (CSE 4312)</p>
+    <p>Premier University, Department of Computer Science & Engineering</p>
+    <p>Submitted to: Ms. Tanni Dhoom &nbsp;|&nbsp; Nokibul Hasan · Towfiqur Rahman Tusher &nbsp;|&nbsp; Section C, Semester 7, Fall 2025</p>
+  </div>
+</footer>
+
+</body>
+</html>

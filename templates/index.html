@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Recommendation System | Premier University CSE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-logo">🌿</span>
+    <div>
+      <div class="nav-title">Crop Recommendation System</div>
+    </div> 
+  </div>
+  <ul class="nav-links">
+    <li><a href="/" class="active">🏠 Home</a></li>
+    <li><a href="/analytics">📊 Analytics</a></li>
+    <li><a href="/about">ℹ️ About</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🇧🇩 Bangladesh Agriculture</div>
+    <h1>Smart Crop Recommendation</h1>
+    <p>Enter your soil and environmental data to get an AI-powered crop suggestion tailored for Bangladesh's climate and agricultural conditions.</p>
+    <div class="hero-stats">
+      <div class="stat"><span>22</span><small>Crops</small></div>
+      <div class="stat"><span>2200</span><small>Data Samples</small></div>
+      <div class="stat"><span>3</span><small>ML Models</small></div>
+      <div class="stat"><span>{{ "%.1f"|format(results[best_model].accuracy * 100) }}%</span><small>Accuracy</small></div>
+    </div>
+  </div>
+  <div class="hero-img">🌾</div>
+</section>
+
+<!-- ── Main Content ───────────────────────────────────────────────────── -->
+<main class="container">
+  <div class="main-grid">
+
+    <!-- Input Form -->
+    <section class="card form-card">
+      <h2>🔬 Enter Parameters</h2>
+      <p class="card-sub">Provide soil nutrients and environmental conditions</p>
+
+      <form id="predict-form">
+        <div class="section-label">🌱 Soil Nutrients (mg/kg)</div>
+        <div class="input-group three-col">
+          <div class="field">
+            <label>Nitrogen (N)</label>
+            <input type="number" id="N" placeholder="e.g. 90" min="0" max="200" step="0.1" required />
+            <span class="hint">Typical: 60–140</span>
+          </div>
+          <div class="field">
+            <label>Phosphorus (P)</label>
+            <input type="number" id="P" placeholder="e.g. 42" min="0" max="100" step="0.1" required />
+            <span class="hint">Typical: 20–70</span>
+          </div>
+          <div class="field">
+            <label>Potassium (K)</label>
+            <input type="number" id="K" placeholder="e.g. 60" min="0" max="200" step="0.1" required />
+            <span class="hint">Typical: 25–140</span>
+          </div>
+        </div>
+
+        <div class="section-label">🌡️ Environmental Conditions</div>
+        <div class="input-group two-col">
+          <div class="field">
+            <label>Temperature (°C)</label>
+            <input type="number" id="temperature" placeholder="e.g. 28" min="5" max="45" step="0.1" required />
+            <span class="hint">BD range: 10–38°C</span>
+          </div>
+          <div class="field">
+            <label>Humidity (%)</label>
+            <input type="number" id="humidity" placeholder="e.g. 80" min="0" max="100" step="0.1" required />
+            <span class="hint">BD range: 40–95%</span>
+          </div>
+          <div class="field">
+            <label>Soil pH</label>
+            <input type="number" id="ph" placeholder="e.g. 6.5" min="3.5" max="9.0" step="0.01" required />
+            <span class="hint">Optimal: 5.5–7.5</span>
+          </div>
+          <div class="field">
+            <label>Rainfall (mm/month)</label>
+            <input type="number" id="rainfall" placeholder="e.g. 200" min="0" max="500" step="0.1" required />
+            <span class="hint">BD range: 30–450</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <span class="btn-icon">🔍</span> Get Recommendation
+          </button>
+          <button type="button" class="btn-secondary" onclick="fillSample()">
+            🎲 Sample Data
+          </button>
+          <button type="reset" class="btn-outline" onclick="clearResult()">
+            ✖ Clear
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Result Panel -->
+    <section class="card result-card" id="result-panel" style="display:none;">
+      <div id="result-content"></div>
+    </section>
+
+    <!-- Quick Reference -->
+    <section class="card ref-card">
+      <h2>📋 Quick Reference</h2>
+      <p class="card-sub">Typical parameter ranges for Bangladesh</p>
+      <table class="ref-table">
+        <thead>
+          <tr><th>Parameter</th><th>Min</th><th>Max</th><th>Unit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nitrogen (N)</td><td>10</td><td>155</td><td>mg/kg</td></tr>
+          <tr><td>Phosphorus (P)</td><td>17</td><td>72</td><td>mg/kg</td></tr>
+          <tr><td>Potassium (K)</td><td>13</td><td>145</td><td>mg/kg</td></tr>
+          <tr><td>Temperature</td><td>10</td><td>38</td><td>°C</td></tr>
+          <tr><td>Humidity</td><td>40</td><td>95</td><td>%</td></tr>
+          <tr><td>Soil pH</td><td>4.5</td><td>8.0</td><td>–</td></tr>
+          <tr><td>Rainfall</td><td>30</td><td>450</td><td>mm/month</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <!-- Crops Gallery -->
+  <section class="card full-card">
+    <h2>🗺️ Crops of Bangladesh</h2>
+    <p class="card-sub">22 crops covered in our recommendation system</p>
+    <div class="crops-grid">
+      {% set crops = [
+        ("🌾","Rice (Boro)","Rabi","Sylhet, Rangpur"),
+        ("🌾","Rice (Aman)","Kharif-2","All Districts"),
+        ("🌾","Rice (Aus)","Kharif-1","Khulna, Barisal"),
+        ("🌿","Jute","Kharif-1","Faridpur, Rajshahi"),
+        ("🌾","Wheat","Rabi","Rajshahi, Rangpur"),
+        ("🌼","Mustard","Rabi","Rajshahi, Bogura"),
+        ("🥔","Potato","Rabi","Munshiganj, Bogura"),
+        ("🎋","Sugarcane","Year-round","Rajshahi, Natore"),
+        ("🌽","Maize","Rabi/Kharif","CHT, Rangpur"),
+        ("🟤", "Lentil", "Rabi", "Rajshahi, Kushtia"),
+        ("🟡", "Chickpea", "Rabi", "Rajshahi, Comilla"),
+        ("🟢", "Mungbean", "Kharif-1", "Rajshahi, Dhaka"),
+        ("🍌","Banana","Year-round","Narail, Jashore"),
+        ("🥭","Mango","Pre-Kharif","Rajshahi, Chapai"),
+        ("🍈","Jackfruit","Year-round","Dhaka, Gazipur"),
+        ("🍅","Tomato","Rabi","Rajshahi, Bogura"),
+        ("🧅","Onion","Rabi","Faridpur, Pabna"),
+        ("🧄","Garlic","Rabi","Faridpur, Rajshahi"),
+        ("🌶️","Chili","Kharif/Rabi","Bogura, Rajshahi"),
+        ("🍵","Tea","Year-round","Sylhet, Moulvibazar"),
+        ("🥜","Groundnut","Rabi/Kharif","Faridpur, Jessore"),
+        ("🍠","Sweet Potato","Rabi/Kharif","Munshiganj, Comilla")
+      ] %}
+      {% for emoji, name, season, region in crops %}
+      <div class="crop-chip">
+        <div class="crop-chip-emoji">{{ emoji }}</div>
+        <div class="crop-chip-name">{{ name }}</div>
+        <div class="crop-chip-meta">{{ season }}</div>
+        <div class="crop-chip-region">{{ region }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <p><strong>Crop Recommendation System</strong> | Machine Learning Laboratory (CSE 4312)</p>
+    <p>Premier University, Department of Computer Science & Engineering</p>
+    <p>Submitted to: Ms. Tanni Dhoom &nbsp;|&nbsp; Nokibul Hasan · Towfiqur Rahman Tusher &nbsp;|&nbsp; Section C, Semester 7, Fall 2025</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
